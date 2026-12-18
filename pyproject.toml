@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sse-splitcheck"
+version = "0.1.0"
+description = "Check asynchronous SSE parsers across byte boundaries."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "idiotlabs"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Framework :: Pytest",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "build>=1"]
+
+[project.entry-points.pytest11]
+sse_splitcheck = "sse_splitcheck.pytest_plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sse_splitcheck = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.urls]
+Repository = "https://github.com/idiotlabs/sse-splitcheck"
+Issues = "https://github.com/idiotlabs/sse-splitcheck/issues"
