@@ -1,0 +1,26 @@
+name: Publish verified release to PyPI
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch and verify reviewed release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir dist
+          gh release download v0.1.1 -R "$GITHUB_REPOSITORY" -D dist \
+            -p sse_splitcheck-0.1.1-py3-none-any.whl -p sse_splitcheck-0.1.1.tar.gz
+          shasum -a 256 -c <<'HASHES'
+          57314c133f18f1e6eecc3663402c20e2876e2659e0c35c6084ac67ef831054bf  dist/sse_splitcheck-0.1.1-py3-none-any.whl
+          a3e1825916db09e0e7fcaa4a10c1acee984437f49b6a90da8a9d21bd41acb665  dist/sse_splitcheck-0.1.1.tar.gz
+          HASHES
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
