@@ -16,3 +16,4 @@ jobs:
       - run: python -m build --wheel
       - run: python -m pip install --force-reinstall --no-deps dist/*.whl
       - run: python -c "from sse_splitcheck import find_failure"
+      - run: python examples/httpx_check.py

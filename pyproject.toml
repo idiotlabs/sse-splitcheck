@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sse-splitcheck"
-version = "0.1.0"
-description = "Check asynchronous SSE parsers across byte boundaries."
+version = "0.1.1"
+description = "Test async server-sent event parsers across UTF-8 and CRLF byte boundaries."
+keywords = ["sse", "server-sent-events", "httpx", "asyncio", "pytest", "testing", "streaming"]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -17,7 +18,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "build>=1"]
+test = ["pytest>=7", "build>=1", "httpx>=0.27,<1", "httpx-sse>=0.4,<1"]
+examples = ["httpx>=0.27,<1", "httpx-sse>=0.4,<1"]
 
 [project.entry-points.pytest11]
 sse_splitcheck = "sse_splitcheck.pytest_plugin"
