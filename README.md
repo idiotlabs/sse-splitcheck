@@ -1,5 +1,7 @@
 # SSE SplitCheck
 
+[Test SSE byte boundaries with HTTPX](https://idiotlabs.github.io/oss-tools/guides/sse-chunks/)
+
 [![PyPI](https://img.shields.io/pypi/v/sse-splitcheck)](https://pypi.org/project/sse-splitcheck/)
 
 [![GitHub release](https://img.shields.io/github/v/release/idiotlabs/sse-splitcheck)](https://github.com/idiotlabs/sse-splitcheck/releases) [![CI](https://github.com/idiotlabs/sse-splitcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/idiotlabs/sse-splitcheck/actions/workflows/ci.yml)
