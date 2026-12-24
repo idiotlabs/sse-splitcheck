@@ -1,9 +1,11 @@
 # SSE SplitCheck
 
+[![PyPI](https://img.shields.io/pypi/v/sse-splitcheck)](https://pypi.org/project/sse-splitcheck/)
+
 [![GitHub release](https://img.shields.io/github/v/release/idiotlabs/sse-splitcheck)](https://github.com/idiotlabs/sse-splitcheck/releases) [![CI](https://github.com/idiotlabs/sse-splitcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/idiotlabs/sse-splitcheck/actions/workflows/ci.yml)
 
 ```sh
-python -m pip install https://github.com/idiotlabs/sse-splitcheck/releases/download/v0.1.1/sse_splitcheck-0.1.1-py3-none-any.whl httpx httpx-sse
+python -m pip install 'sse-splitcheck[examples]'
 ```
 
 Test whether an asynchronous SSE parser produces the same events when response bytes arrive in different chunks. Find a small failing partition without a network server.
